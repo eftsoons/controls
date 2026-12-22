@@ -5,7 +5,7 @@ const db = openDatabase(process.env.DB_PATH);
 const port = Number(process.env.PORT ?? 3000);
 const server = createApp(db).listen(port, "127.0.0.1", () => {
   console.log(
-    `API кибер-клубаы запущен на http://127.0.0.1:${server.address().port}/api`,
+    `API кибер-клуба запущен на http://127.0.0.1:${server.address().port}/`,
   );
 });
 

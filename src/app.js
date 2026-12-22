@@ -11,12 +11,12 @@ export function createApp(db) {
   app.use(express.json());
 
   const routes = {
-    "/api/clients": clientsController(db),
-    "/api/computers": computersController(db),
-    "/api/tariffs": tariffsController(db),
-    "/api/sessions": sessionsController(db),
+    "/clients": clientsController(db),
+    "/computers": computersController(db),
+    "/tariffs": tariffsController(db),
+    "/sessions": sessionsController(db),
   };
-  app.get(["/", "/api"], (req, res) =>
+  app.get("/", (req, res) =>
     res.json({ resources: Object.keys(routes) }),
   );
   for (const [path, controller] of Object.entries(routes)) {
